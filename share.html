@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndusInd Bank - Transfer Status Summary</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Caveat (for signature styling) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        signature: ['Caveat', 'cursive'],
+                    },
+                    colors: {
+                        indus: {
+                            DEFAULT: '#832625',
+                            dark: '#661c1b',
+                            light: '#a33b3a',
+                            tint: '#fbf3f3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Lock Screen Overlay -->
+    <div id="lock-screen" class="fixed inset-0 z-50 bg-gray-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <form id="unlock-form" class="w-full max-w-sm bg-white rounded-2xl shadow-xl border border-gray-200 p-6 space-y-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-indus-tint text-indus flex items-center justify-center font-bold">
+                    🔒
+                </div>
+                <div>
+                    <h2 class="text-base font-bold text-gray-900">Protected Preview</h2>
+                    <p class="text-xs text-gray-500">Enter access password to open summary</p>
+                </div>
+            </div>
+
+            <div>
+                <label for="lock-password" class="block text-xs font-semibold text-gray-700 mb-1">Password</label>
+                <input
+                    id="lock-password"
+                    type="password"
+                    autocomplete="off"
+                    required
+                    placeholder="Enter password"
+                    class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indus focus:border-indus"
+                />
+                <p id="lock-error" class="hidden text-xs text-red-600 mt-1.5">Incorrect password. Please try again.</p>
+            </div>
+
+            <button
+                type="submit"
+                class="w-full py-2.5 rounded-xl bg-indus hover:bg-indus-dark text-white text-sm font-semibold transition-colors"
+            >
+                Unlock Page
+            </button>
+        </form>
+    </div>
+
+    <!-- Protected Page Content -->
+    <div id="page-content" class="flex-grow flex flex-col blur-sm pointer-events-none select-none" aria-hidden="true">
+
+        <!-- Top Navigation Header -->
+        <header class="bg-indus text-white shadow-md">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center space-x-3">
+                    <!-- Simple Geometric Bank Logo SVG -->
+                    <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center border border-white/20">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M2 20h20M12 3L2 8h20L12 3z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight">IndusInd Bank - Transfer Status Summary</h1>
+                        <p class="text-xs text-white/80">Static Display Preview &bull; Reference #INDB-400K-2027</p>
+                    </div>
+                </div>
+                <!-- Status Badge -->
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-200 shadow-sm">
+                    <span class="w-2 h-2 mr-2 rounded-full bg-amber-500 animate-pulse"></span>
+                    Pending Fee Clearance
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Content Container -->
+        <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+            <!-- Hero Transfer Amount Card -->
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-indus-tint border-b border-indus/10 px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-indus">Total Transfer Amount</p>
+                        <p class="text-3xl sm:text-4xl font-bold text-gray-900 mt-1">₹4,65,000.00</p>
+                        <p class="text-sm text-gray-600 mt-0.5">Four Lakh sixty-five thousand Only</p>
+                    </div>
+                    <div class="flex flex-col sm:items-end">
+                        <span class="text-xs text-gray-500">Transfer Status</span>
+                        <span class="mt-1 inline-flex items-center px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                            Pending Fee Clearance
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Status Timeline / Progress Bar -->
+                <div class="px-6 py-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-sm font-semibold text-gray-800">Transfer Progress</h2>
+                        <span class="text-xs font-medium text-indus">Queued (60%)</span>
+                    </div>
+                    <!-- Progress Bar Track -->
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                        <div class="bg-indus h-2.5 rounded-full transition-all duration-500" style="width: 60%;"></div>
+                    </div>
+
+                    <!-- Timeline Steps -->
+                    <div class="mt-6 grid grid-cols-1 sm:grid-cols-4 gap-4">
+                        <!-- Step 1 -->
+                        <div class="flex sm:flex-col items-start gap-3">
+                            <div class="w-7 h-7 rounded-full bg-indus text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">
+                                ✓
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-gray-900">Initiated</p>
+                                <p class="text-[11px] text-gray-500">Request logged</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="flex sm:flex-col items-start gap-3">
+                            <div class="w-7 h-7 rounded-full bg-indus text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">
+                                ✓
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-gray-900">Account Verified</p>
+                                <p class="text-[11px] text-gray-500">Details matched</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 (Active / Pending) -->
+                        <div class="flex sm:flex-col items-start gap-3">
+                            <div class="w-7 h-7 rounded-full bg-amber-100 text-amber-800 border-2 border-amber-500 flex items-center justify-center flex-shrink-0 text-xs font-bold">
+                                3
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-amber-900">Fee Clearance</p>
+                                <p class="text-[11px] text-amber-700">Queued pending due fees</p>
+                            </div>
+                        </div>
+                        <!-- Step 4 (Upcoming) -->
+                        <div class="flex sm:flex-col items-start gap-3">
+                            <div class="w-7 h-7 rounded-full bg-gray-100 text-gray-400 border border-gray-300 flex items-center justify-center flex-shrink-0 text-xs font-bold">
+                                4
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-gray-400">Final Settlement</p>
+                                <p class="text-[11px] text-gray-400">Credit to beneficiary</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Two-Column Grid: Beneficiary Details & Fee Breakdown -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Beneficiary Bank Details Card -->
+                <section class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 flex flex-col">
+                    <div class="flex items-center space-x-2.5 pb-4 border-b border-gray-100">
+                        <div class="w-8 h-8 rounded-lg bg-indus-tint text-indus flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <h2 class="text-base font-bold text-gray-900">Beneficiary Bank Details</h2>
+                    </div>
+
+                    <dl class="mt-4 space-y-4 text-sm flex-grow">
+                        <div class="flex justify-between items-center py-2 border-b border-gray-50">
+                            <dt class="text-gray-500">Bank Name</dt>
+                            <dd class="font-semibold text-gray-900">IndusInd Bank</dd>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-50">
+                            <dt class="text-gray-500">Account Number</dt>
+                            <dd class="font-mono font-semibold text-gray-900 tracking-wide">158971212147</dd>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <dt class="text-gray-500">IFSC Code</dt>
+                            <dd class="font-mono font-semibold text-indus bg-indus-tint px-2.5 py-0.5 rounded-md border border-indus/15">INDB0001419</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <!-- Fee Breakdown Card -->
+                <section class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 flex flex-col">
+                    <div class="flex items-center space-x-2.5 pb-4 border-b border-gray-100">
+                        <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+                            </svg>
+                        </div>
+                        <h2 class="text-base font-bold text-gray-900">Fee Breakdown</h2>
+                    </div>
+
+                    <dl class="mt-4 space-y-3 text-sm flex-grow">
+                        <div class="flex justify-between items-center py-2 border-b border-gray-50">
+                            <dt class="text-gray-600">Manager Fee (Due)</dt>
+                            <dd class="font-semibold text-gray-900">₹36,750.00</dd>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-50">
+                            <dt class="text-gray-600">Processing &amp; Verification Fee</dt>
+                            <dd class="font-semibold text-gray-900">₹1,250.00</dd>
+                        </div>
+                        <div class="flex justify-between items-center pt-3 mt-2 border-t border-gray-200">
+                            <dt class="font-bold text-gray-900">Total Fee Due</dt>
+                            <dd class="text-lg font-bold text-indus">₹38,000.00</dd>
+                        </div>
+                    </dl>
+                </section>
+
+            </div>
+
+            <!-- Manager Authorization & Signature Section -->
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-200 px-6 py-5 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                <div class="text-xs text-gray-500 space-y-1">
+                    <p class="font-semibold text-gray-700 uppercase tracking-wider">Authorization</p>
+                    <p>Reviewed by Operations Desk</p>
+                    <p>Date: <span class="text-gray-700 font-medium">01 Jan 2027</span></p>
+                </div>
+
+                <div class="flex flex-col items-start sm:items-end">
+                    <!-- Handwritten Style Name Signature -->
+                    <div class="px-2 py-0.5 text-3xl font-signature font-bold text-slate-800 -rotate-2 select-none" aria-label="Adityakumar signature">
+                        Adityakumar
+                    </div>
+                    <div class="w-48 border-t border-gray-300 mt-0.5 pt-1.5 text-left sm:text-right">
+                        <p class="text-sm font-semibold text-gray-900"></p>
+                        <p class="text-xs text-gray-500">Branch Manager &bull; Authorized Signatory</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Static Notice Banner -->
+            <div class="bg-gray-100 border border-gray-200 rounded-xl px-5 py-4 flex items-start space-x-3 text-xs text-gray-600">
+                <svg class="w-4 h-4 text-indus flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p>
+                    <span class="font-semibold text-gray-800">Note:</span> This amount is the final amount there will be no more process or any kind of payment required if some new update comes after this clearance the server take the whole responsibility <span class="font-medium text-gray-900">₹4,00,000.00</span> pending clearance of the due fees clear it to release the payment!
+                </p>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200 mt-auto">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+                <span>IndusInd Bank &mdash; Transfer Status Summary </span>
+                <span></span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        (function () {
+            const REQUIRED_PASSWORD = "Sulatna12";
+            const form = document.getElementById("unlock-form");
+            const input = document.getElementById("lock-password");
+            const error = document.getElementById("lock-error");
+            const lockScreen = document.getElementById("lock-screen");
+            const pageContent = document.getElementById("page-content");
+
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+                if (input.value === REQUIRED_PASSWORD) {
+                    error.classList.add("hidden");
+                    lockScreen.classList.add("hidden");
+                    pageContent.classList.remove("blur-sm", "pointer-events-none", "select-none");
+                    pageContent.removeAttribute("aria-hidden");
+                } else {
+                    error.classList.remove("hidden");
+                    input.focus();
+                    input.select();
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
